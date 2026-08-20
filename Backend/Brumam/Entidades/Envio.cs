@@ -1,0 +1,28 @@
+﻿
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Brumam.Entidades
+{
+    public class Envio
+    {
+        [Key]
+        public int IdEnvio { get; set; }
+
+        [Required]
+        [StringLength(60)]
+        public string EmpresaTransportadora { get; set; } = string.Empty;
+
+        [Required]
+        [StringLength(50)]
+        public string NumeroGuia { get; set; } = string.Empty;
+
+        public DateTime? FechaEnvio { get; set; }
+
+        public DateTime? FechaEntrega { get; set; }
+
+        public bool EstadoEnvio { get; set; } 
+
+      
+    }
+}

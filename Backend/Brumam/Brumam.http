@@ -1,0 +1,6 @@
+@Brumam_HostAddress = http://localhost:5030
+
+GET {{Brumam_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
