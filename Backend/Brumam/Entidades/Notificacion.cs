@@ -1,6 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Brumam.Entidades
 {
@@ -18,14 +16,12 @@ namespace Brumam.Entidades
         public string Mensaje { get; set; } = string.Empty;
 
         [Required]
-        public DateTime FechaNotificacion { get; set; }
+        [StringLength(30)]
+        public string TipoNotificacion { get; set; } = string.Empty;
 
         [Required]
-        [StringLength(20)]
-        public string Estado { get; set; } = string.Empty;
+        public DateTime FechaNotificacion { get; set; } = DateTime.Now;
 
-        public int IdUsuario { get; set; }
-
-       
+        public bool Leido { get; set; } = false;
     }
 }

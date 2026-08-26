@@ -1,4 +1,4 @@
-﻿
+﻿using Microsoft.AspNetCore.Components.Web;
 using System.ComponentModel.DataAnnotations;
 
 namespace Brumam.Entidades
@@ -12,9 +12,8 @@ namespace Brumam.Entidades
         [StringLength(10)]
         public string NombreTalla { get; set; } = string.Empty;
 
-        [StringLength(100)]
-        public string? Descripcion { get; set; }
+        [Required]
+        public bool Estado { get; set; } = true;
 
-        public virtual ICollection<ProductoTalla> ProductoTallas { get; set; } = new List<ProductoTalla>();
     }
 }

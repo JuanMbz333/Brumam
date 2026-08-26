@@ -14,16 +14,13 @@ namespace Brumam.Entidades
         public string Motivo { get; set; } = string.Empty;
 
         [Required]
-        public DateTime FechaSolicitud { get; set; }
+        public DateTime FechaSolicitud { get; set; } = DateTime.Now;
 
         [Required]
         [StringLength(30)]
         public string EstadoDevolucion { get; set; } = string.Empty;
 
         [StringLength(300)]
-        public string? Observaciones { get; set; }
-
-        public int IdPedido { get; set; }
-
+        public string? Comentarios { get; set; }
     }
 }

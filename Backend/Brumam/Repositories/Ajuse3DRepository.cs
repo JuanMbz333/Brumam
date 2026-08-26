@@ -23,8 +23,7 @@ namespace Brumam.Repositories
         // Llamar por Id
         public async Task<Ajuste3D> GetAjuste3DById(int id)
         {
-            return await _context.Ajuste3D
-                .FirstOrDefaultAsync(a => a.IdAjuste3D == id);
+            return await _context.Ajuste3D.FirstOrDefaultAsync(a => a.IdAjuste3D == id);
         }
 
         // Crear

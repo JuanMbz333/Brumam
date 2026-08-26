@@ -9,7 +9,7 @@ namespace Brumam.Entidades
         public int IdAjuste3D { get; set; }
 
         [Required]
-        public DateTime FechaAjuste { get; set; }
+        public DateTime FechaAjuste { get; set; } = DateTime.Now;
 
         [Column(TypeName = "decimal(5,2)")]
         [Range(0, 100)]
@@ -20,15 +20,5 @@ namespace Brumam.Entidades
 
         [StringLength(300)]
         public string? Observaciones { get; set; }
-
-        public int IdUsuario { get; set; }
-
-        public int IdModelo3D { get; set; }
-
-        public int IdTalla {  get; set; }
-
-
-
-       
     }
 }

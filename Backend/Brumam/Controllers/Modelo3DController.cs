@@ -1,7 +1,6 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
 using Bruman.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -18,43 +17,75 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarModelo3D()
         {
-            var response = await _modelo3DRepository.GetModelo3D();
-            return Ok(response);
+            try
+            {
+                var data = await _modelo3DRepository.GetModelo3D();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerModelo3D(int id)
         {
-            var responde = await _modelo3DRepository.GetModelo3DById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _modelo3DRepository.GetModelo3DById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> CrearModelo3D([FromBody] Modelo3D modelo3D)
+        public async Task<IActionResult> CrearModelo3D(
+            [FromBody] Modelo3D modelo3D)
         {
-            var response = await _modelo3DRepository.PostModelo3D(modelo3D);
-            return Ok(response);
-
-
+            try
+            {
+                var data = await _modelo3DRepository.PostModelo3D(modelo3D);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarModelo3D([FromBody] Modelo3D modelo3D)
+        public async Task<IActionResult> ActualizarModelo3D(
+            [FromBody] Modelo3D modelo3D)
         {
-            var response = await _modelo3DRepository.PutModelo3D(modelo3D);
-            return Ok(response);
+            try
+            {
+                var data = await _modelo3DRepository.PutModelo3D(modelo3D);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
-        public async Task<IActionResult> EliminarUsuario(int id)
+        public async Task<IActionResult> EliminarModelo3D(int id)
         {
-            var response = await _modelo3DRepository.DeleteModelo3D(id);
-            return Ok(response);
+            try
+            {
+                var data = await _modelo3DRepository.DeleteModelo3D(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }
-

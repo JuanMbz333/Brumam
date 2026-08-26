@@ -4,10 +4,10 @@ namespace Brumam.Repositories.Interfaces
 {
     public interface ICarritoProductoTallaRepository
     {
-        Task<List<CarritoProductoTalla>> GetCarritoProductoTalla();
-        Task<CarritoProductoTalla> GetCarritoProductoTallaById(int id);
-        Task<CarritoProductoTalla> PostCarritoProductoTalla(CarritoProductoTalla carritoProductoTalla);
-        Task<CarritoProductoTalla> PutCarritoProductoTalla(CarritoProductoTalla carritoProductoTalla);
-        Task<CarritoProductoTalla> DeleteCarritoProductoTalla(int id);
+        Task<List<DetalleCarrito>> GetCarritoProductoTalla();
+        Task<DetalleCarrito> GetCarritoProductoTallaById(int id);
+        Task<DetalleCarrito> PostCarritoProductoTalla(DetalleCarrito carritoProductoTalla);
+        Task<DetalleCarrito> PutCarritoProductoTalla(DetalleCarrito carritoProductoTalla);
+        Task<DetalleCarrito> DeleteCarritoProductoTalla(int id);
     }
 }

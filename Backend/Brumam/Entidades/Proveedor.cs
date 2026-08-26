@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Brumam.Entidades
 {
@@ -21,13 +20,10 @@ namespace Brumam.Entidades
         [StringLength(100)]
         public string Correo { get; set; } = string.Empty;
 
-        [StringLength(15)]
+        [StringLength(20)]
         public string? Telefono { get; set; }
 
         [StringLength(150)]
         public string? Direccion { get; set; }
-
-        public virtual ICollection<Producto> Productos { get; set; }
-            = new List<Producto>();
     }
 }

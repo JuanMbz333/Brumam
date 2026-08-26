@@ -1,7 +1,5 @@
 ﻿using Brumam.Entidades;
-using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -11,41 +9,82 @@ namespace Brumam.Controllers
     public class ProveedorController : ControllerBase
     {
         private readonly IProveedorRepository _proveedorRepository;
+
         public ProveedorController(IProveedorRepository proveedorRepository)
         {
             _proveedorRepository = proveedorRepository;
         }
+
         [HttpGet]
         public async Task<IActionResult> ListarProveedor()
         {
-            var response = await _proveedorRepository.GetProveedor();
-            return Ok(response);
+            try
+            {
+                var data = await _proveedorRepository.GetProveedor();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> ObtenerProveedor(int id)
         {
-            var response = await _proveedorRepository.GetProveedorById(id);
-            return Ok(response);
+            try
+            {
+                var data = await _proveedorRepository.GetProveedorById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
+        }
 
-        }
         [HttpPost]
-        public async Task<IActionResult> CrearProveedor([FromBody] Proveedor proveedor)
+        public async Task<IActionResult> CrearProveedor(
+            [FromBody] Proveedor proveedor)
         {
-            var response = await _proveedorRepository.PostProveedor(proveedor);
-            return Ok(response);
+            try
+            {
+                var data = await _proveedorRepository.PostProveedor(proveedor);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
+
         [HttpPut]
-        public async Task<IActionResult> ActualizarProveedor([FromBody] Proveedor proveedor)
+        public async Task<IActionResult> ActualizarProveedor(
+            [FromBody] Proveedor proveedor)
         {
-            var response = await _proveedorRepository.PutProveedor(proveedor);
-            return Ok(response);
+            try
+            {
+                var data = await _proveedorRepository.PutProveedor(proveedor);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
         public async Task<IActionResult> EliminarProveedor(int id)
         {
-            var response = await _proveedorRepository.DeleteProveedor(id);
-            return Ok(response);
-
+            try
+            {
+                var data = await _proveedorRepository.DeleteProveedor(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }

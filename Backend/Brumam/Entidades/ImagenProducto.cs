@@ -16,10 +16,6 @@ namespace Brumam.Entidades
         [StringLength(100)]
         public string? Descripcion { get; set; }
 
-        public bool EsPrincipal { get; set; }
-
-        public int IdProducto { get; set; }
-
-      
+       
     }
 }

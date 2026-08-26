@@ -1,7 +1,6 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -12,48 +11,90 @@ namespace Brumam.Controllers
     {
         private readonly IListaDeseosRepository _ListaDeseosRepository;
 
-        public ListaDeseosController(IListaDeseosRepository ListaDeseosRepository)
+        public ListaDeseosController(
+            IListaDeseosRepository ListaDeseosRepository)
         {
             _ListaDeseosRepository = ListaDeseosRepository;
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarListaDeseos()
         {
-            var response = await _ListaDeseosRepository.GetListaDeseos();
-            return Ok(response);
+            try
+            {
+                var data = await _ListaDeseosRepository.GetListaDeseos();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerListaDeseos(int id)
         {
-            var responde = await _ListaDeseosRepository.GetListaDeseosById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _ListaDeseosRepository
+                    .GetListaDeseosById(id);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> CrearListaDeseos([FromBody] ListaDeseos listaDeseos)
+        public async Task<IActionResult> CrearListaDeseos(
+            [FromBody] ListaDeseos listaDeseos)
         {
-            var response = await _ListaDeseosRepository.PostListaDeseos(listaDeseos);
-            return Ok(response);
+            try
+            {
+                var data = await _ListaDeseosRepository
+                    .PostListaDeseos(listaDeseos);
 
-
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarListaDeseos([FromBody] ListaDeseos listaDeseos)
+        public async Task<IActionResult> ActualizarListaDeseos(
+            [FromBody] ListaDeseos listaDeseos)
         {
-            var response = await _ListaDeseosRepository.PutListaDeseos(listaDeseos);
-            return Ok(response);
+            try
+            {
+                var data = await _ListaDeseosRepository
+                    .PutListaDeseos(listaDeseos);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
         public async Task<IActionResult> EliminarListaDeseos(int id)
         {
-            var response = await _ListaDeseosRepository.DeleteListaDeseos(id);
-            return Ok(response);
+            try
+            {
+                var data = await _ListaDeseosRepository
+                    .DeleteListaDeseos(id);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }

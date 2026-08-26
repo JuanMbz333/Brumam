@@ -1,6 +1,5 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -11,48 +10,90 @@ namespace Brumam.Controllers
     {
         private readonly IImagenProductoRepository _ImagenProductoRepository;
 
-        public ImagenProductoController(IImagenProductoRepository ImagenProductoRepository)
+        public ImagenProductoController(
+            IImagenProductoRepository ImagenProductoRepository)
         {
             _ImagenProductoRepository = ImagenProductoRepository;
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarInventario()
         {
-            var response = await _ImagenProductoRepository.GetImagenProducto();
-            return Ok(response);
+            try
+            {
+                var data = await _ImagenProductoRepository.GetImagenProducto();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerImagenProducto(int id)
         {
-            var responde = await _ImagenProductoRepository.GetImagenProductoById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _ImagenProductoRepository
+                    .GetImagenProductoById(id);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> CrearImagenProducto([FromBody] ImagenProducto imagenProducto)
+        public async Task<IActionResult> CrearImagenProducto(
+            [FromBody] ImagenProducto imagenProducto)
         {
-            var response = await _ImagenProductoRepository.PostImagenProducto(imagenProducto);
-            return Ok(response);
+            try
+            {
+                var data = await _ImagenProductoRepository
+                    .PostImagenProducto(imagenProducto);
 
-
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarImagenProducto([FromBody] ImagenProducto imagenProducto)
+        public async Task<IActionResult> ActualizarImagenProducto(
+            [FromBody] ImagenProducto imagenProducto)
         {
-            var response = await _ImagenProductoRepository.PutImagenProducto(imagenProducto);
-            return Ok(response);
+            try
+            {
+                var data = await _ImagenProductoRepository
+                    .PutImagenProducto(imagenProducto);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
         public async Task<IActionResult> EliminarImagenProducto(int id)
         {
-            var response = await _ImagenProductoRepository.DeleteImagenProducto(id);
-            return Ok(response);
+            try
+            {
+                var data = await _ImagenProductoRepository
+                    .DeleteImagenProducto(id);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }

@@ -17,42 +17,101 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarCategoria()
         {
-            var response = await _CategoriaRepository.GetCategoria();
-            return Ok(response);
+            try
+            {
+                var data = await _CategoriaRepository.GetCategoria();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
+       
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerCategoria(int id)
         {
-            var responde = await _CategoriaRepository.GetCategoriaById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _CategoriaRepository.GetCategoriaById(id);
+
+                if (data == null)
+                {
+                    return StatusCode(404, "Categoria no encontrada");
+                }
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
+      
         [HttpPost]
-
-        public async Task<IActionResult> CrearCategoria([FromBody] Categoria categoria)
+        public async Task<IActionResult> CrearCategoria(
+            [FromBody] Categoria categoria)
         {
-            var response = await _CategoriaRepository.PostCategoria(categoria);
-            return Ok(response);
+            try
+            {
+                if (categoria == null)
+                {
+                    return StatusCode(400, "Los datos de la categoria son obligatorios");
+                }
 
-
+                var data = await _CategoriaRepository.PostCategoria(categoria);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
+       
         [HttpPut]
-        public async Task<IActionResult> ActualizarCategoria([FromBody] Categoria categoria)
+        public async Task<IActionResult> ActualizarCategoria(
+            [FromBody] Categoria categoria)
         {
-            var response = await _CategoriaRepository.PutCategoria(categoria);
-            return Ok(response);
+            try
+            {
+                var data = await _CategoriaRepository.PutCategoria(categoria);
+
+                if (data == null)
+                {
+                    return StatusCode(404, "Categoria no encontrada");
+                }
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
-        [HttpDelete]
+
+        [HttpDelete("{id}")]
         public async Task<IActionResult> EliminarCategoria(int id)
         {
-            var response = await _CategoriaRepository.DeleteCategoria(id);
-            return Ok(response);
+            try
+            {
+                var data = await _CategoriaRepository.DeleteCategoria(id);
+
+                if (data == null)
+                {
+                    return StatusCode(404, "Categoria no encontrada");
+                }
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
     }
 }

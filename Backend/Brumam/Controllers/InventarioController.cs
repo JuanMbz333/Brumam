@@ -1,6 +1,5 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -17,42 +16,81 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarInventario()
         {
-            var response = await _InventarioRepository.GetInventario();
-            return Ok(response);
+            try
+            {
+                var data = await _InventarioRepository.GetInventario();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerInventario(int id)
         {
-            var responde = await _InventarioRepository.GetInventarioById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _InventarioRepository.GetInventarioById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> CrearInventario([FromBody] Inventario inventario)
+        public async Task<IActionResult> CrearInventario(
+            [FromBody] Inventario inventario)
         {
-            var response = await _InventarioRepository.PostInventario(inventario);
-            return Ok(response);
+            try
+            {
+                var data = await _InventarioRepository
+                    .PostInventario(inventario);
 
-
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarInventario([FromBody] Inventario inventario)
+        public async Task<IActionResult> ActualizarInventario(
+            [FromBody] Inventario inventario)
         {
-            var response = await _InventarioRepository.PutInventario(inventario);
-            return Ok(response);
+            try
+            {
+                var data = await _InventarioRepository
+                    .PutInventario(inventario);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
         public async Task<IActionResult> EliminarInventario(int id)
         {
-            var response = await _InventarioRepository.DeleteInventario(id);
-            return Ok(response);
+            try
+            {
+                var data = await _InventarioRepository
+                    .DeleteInventario(id);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Brumam.Entidades;
 
@@ -11,44 +10,74 @@ namespace Brumam.Controllers
     {
         private readonly IListaDeseosProductoRepository _listaDeseosProductoRepository;
 
-        public ListaDeseosProductoController(IListaDeseosProductoRepository listaDeseosProductoRepository)
+        public ListaDeseosProductoController(
+            IListaDeseosProductoRepository listaDeseosProductoRepository)
         {
             _listaDeseosProductoRepository = listaDeseosProductoRepository;
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarListaDeseosProducto()
         {
-            var response = await _listaDeseosProductoRepository.GetListaDeseosProducto();
-            return Ok(response);
+            try
+            {
+                var data = await _listaDeseosProductoRepository
+                    .GetListaDeseosProducto();
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerListaDeseosProducto(int id)
         {
-            var response = await _listaDeseosProductoRepository.GetListaDeseosProductoById(id);
-            return Ok(response);
+            try
+            {
+                var data = await _listaDeseosProductoRepository
+                    .GetListaDeseosProductoById(id);
 
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> CrearListaDeseosProducto(int id) 
+        public async Task<IActionResult> CrearListaDeseosProducto(int id)
         {
-            var response = await _listaDeseosProductoRepository.GetListaDeseosProductoById(id);
-            return Ok(response);
+            try
+            {
+                var data = await _listaDeseosProductoRepository
+                    .GetListaDeseosProductoById(id);
 
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpDelete]
-
-        public async Task <IActionResult> EliminarListaDeseosProducto (int id)
+        public async Task<IActionResult> EliminarListaDeseosProducto(int id)
         {
-            var response = await _listaDeseosProductoRepository.GetListaDeseosProductoById(id);
-            return Ok(response);
+            try
+            {
+                var data = await _listaDeseosProductoRepository
+                    .GetListaDeseosProductoById(id);
 
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }

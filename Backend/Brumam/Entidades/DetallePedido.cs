@@ -1,13 +1,12 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Brumam.Entidades
 {
-    public class PedidoProductoTalla
+    public class DetallePedido
     {
         [Key]
-        public int IdPedidoProductoTalla { get; set; }
+        public int IdDetallePedido { get; set; }
 
         [Required]
         [Range(1, int.MaxValue, ErrorMessage = "La cantidad debe ser mayor que cero.")]
@@ -15,16 +14,7 @@ namespace Brumam.Entidades
 
         [Required]
         [Column(TypeName = "decimal(10,2)")]
-        [Range(0, double.MaxValue)]
+        [Range(0.01, 99999999.99)]
         public decimal PrecioUnitario { get; set; }
-
-        [Required]
-        [Column(TypeName = "decimal(10,2)")]
-        [Range(0, double.MaxValue)]
-        public decimal Subtotal { get; set; }
-
-      
-
-       
     }
 }

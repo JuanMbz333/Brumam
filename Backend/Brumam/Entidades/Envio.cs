@@ -19,10 +19,12 @@ namespace Brumam.Entidades
 
         public DateTime? FechaEnvio { get; set; }
 
+        public DateTime? FechaEstimadaEntrega { get; set; }
+
         public DateTime? FechaEntrega { get; set; }
 
-        public bool EstadoEnvio { get; set; } 
-
-      
+        [Required]
+        [StringLength(30)]
+        public string EstadoEnvio { get; set; } = string.Empty;
     }
 }

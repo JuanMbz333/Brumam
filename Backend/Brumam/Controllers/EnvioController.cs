@@ -1,6 +1,5 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -17,43 +16,74 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarEnvio()
         {
-            var response = await _EnvioRepository.GetEnvio();
-            return Ok(response);
+            try
+            {
+                var data = await _EnvioRepository.GetEnvio();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerEnvio(int id)
         {
-            var responde = await _EnvioRepository.GetEnvioById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _EnvioRepository.GetEnvioById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
         public async Task<IActionResult> CrearEnvio([FromBody] Envio envio)
         {
-            var response = await _EnvioRepository.PostEnvio(envio);
-            return Ok(response);
-
-
+            try
+            {
+                var data = await _EnvioRepository.PostEnvio(envio);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarEnvio([FromBody] Envio envio)
+        public async Task<IActionResult> ActualizarEnvio(
+            [FromBody] Envio envio)
         {
-            var response = await _EnvioRepository.PutEnvio(envio);
-            return Ok(response);
+            try
+            {
+                var data = await _EnvioRepository.PutEnvio(envio);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
         public async Task<IActionResult> EliminarEnvio(int id)
         {
-            var response = await _EnvioRepository.DeleteEnvio(id);
-            return Ok(response);
+            try
+            {
+                var data = await _EnvioRepository.DeleteEnvio(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
-}
-    
+} 

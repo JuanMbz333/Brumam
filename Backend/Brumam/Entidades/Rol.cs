@@ -19,7 +19,8 @@ namespace Brumam.Entidades
         [StringLength(150)]
         public string? DescripcionRol { get; set; }
 
-        // Un rol puede pertenecer a muchos usuarios
-        public virtual ICollection<Usuario> Usuarios { get; set; } = new List<Usuario>();
+        [Required]
+        public bool Estado { get; set; } = true;
+
     }
 }

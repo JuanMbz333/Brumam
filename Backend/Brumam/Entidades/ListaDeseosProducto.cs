@@ -10,11 +10,11 @@ namespace Brumam.Entidades
         public int IdListaDeseosProducto { get; set; }
 
         [Required]
-        public DateTime FechaAgregado { get; set; }
+        public DateTime FechaAgregado { get; set; } = DateTime.Now;
 
         public int IdListaDeseos { get; set; }
 
-        public int IdProducto { get; set; }
+       
 
 
     }

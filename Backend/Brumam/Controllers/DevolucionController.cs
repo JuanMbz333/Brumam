@@ -1,6 +1,5 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -17,43 +16,75 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarDevolucion()
         {
-            var response = await _DevolucionRepository.GetDevolucion();
-            return Ok(response);
+            try
+            {
+                var data = await _DevolucionRepository.GetDevolucion();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerDevolucion(int id)
         {
-            var responde = await _DevolucionRepository.GetDevolucionById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _DevolucionRepository.GetDevolucionById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> CrearDevolcuion([FromBody] Devolucion devolucion)
+        public async Task<IActionResult> CrearDevolcuion(
+            [FromBody] Devolucion devolucion)
         {
-            var response = await _DevolucionRepository.PostDevolucion(devolucion);
-            return Ok(response);
-
-
+            try
+            {
+                var data = await _DevolucionRepository.PostDevolucion(devolucion);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarDevolucion([FromBody] Devolucion devolucion)
+        public async Task<IActionResult> ActualizarDevolucion(
+            [FromBody] Devolucion devolucion)
         {
-            var response = await _DevolucionRepository.PutDevolucion(devolucion);
-            return Ok(response);
+            try
+            {
+                var data = await _DevolucionRepository.PutDevolucion(devolucion);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
         public async Task<IActionResult> EliminarDevolcuion(int id)
         {
-            var response = await _DevolucionRepository.DeleteDevolucion(id);
-            return Ok(response);
+            try
+            {
+                var data = await _DevolucionRepository.DeleteDevolucion(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }
-    

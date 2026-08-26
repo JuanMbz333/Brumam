@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Brumam.Entidades
@@ -18,16 +17,11 @@ namespace Brumam.Entidades
 
         [Required]
         [Column(TypeName = "decimal(10,2)")]
+        [Range(0.01, 99999999.99)]
         public decimal Precio { get; set; }
 
-        [Required]
-        [StringLength(20)]
-        public string EstadoProducto { get; set; } = string.Empty;
+        public bool Estado { get; set; } = true;
 
-        public DateTime FechaCreacion { get; set; }
-
-        public int IdCategoria { get; set; }
-
-       
+        public DateTime FechaCreacion { get; set; } = DateTime.Now;
     }
 }

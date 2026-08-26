@@ -17,44 +17,102 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarColor()
         {
-            var response = await _ColorRepository.GetColor();
-            return Ok(response);
+            try
+            {
+                var data = await _ColorRepository.GetColor();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerColor(int id)
         {
-            var responde = await _ColorRepository.GetColorById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _ColorRepository.GetColorById(id);
+
+                if (data == null)
+                {
+                    return StatusCode(404, "Color no encontrado");
+                }
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
+      
         [HttpPost]
-
         public async Task<IActionResult> CrearColor([FromBody] Color color)
         {
-            var response = await _ColorRepository.PostColor(color);
-            return Ok(response);
+            try
+            {
+                if (color == null)
+                {
+                    return StatusCode(
+                        400,
+                        "Los datos del color son obligatorios"
+                    );
+                }
 
-
+                var data = await _ColorRepository.PostColor(color);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
+    
         [HttpPut]
-        public async Task<IActionResult> ActualizarColor([FromBody] Color color)
+        public async Task<IActionResult> ActualizarColor(
+            [FromBody] Color color)
         {
-            var response = await _ColorRepository.PutColor(color);
-            return Ok(response);
+            try
+            {
+                var data = await _ColorRepository.PutColor(color);
+
+                if (data == null)
+                {
+                    return StatusCode(404, "Color no encontrado");
+                }
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
-        [HttpDelete]
+
+        [HttpDelete("{id}")]
         public async Task<IActionResult> EliminarColor(int id)
         {
-            var response = await _ColorRepository.DeleteColor(id);
-            return Ok(response);
+            try
+            {
+                var data = await _ColorRepository.DeleteColor(id);
+
+                if (data == null)
+                {
+                    return StatusCode(404, "Color no encontrado");
+                }
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
     }
 }
-
-    

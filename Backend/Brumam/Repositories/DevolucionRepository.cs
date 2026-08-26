@@ -23,8 +23,7 @@ namespace Brumam.Repositories
         // Llamar por Id
         public async Task<Devolucion> GetDevolucionById(int id)
         {
-            return await _context.Devolucion
-                .FirstOrDefaultAsync(d => d.IdDevolucion == id);
+            return await _context.Devolucion.FirstOrDefaultAsync(d => d.IdDevolucion == id);
         }
 
         // Crear

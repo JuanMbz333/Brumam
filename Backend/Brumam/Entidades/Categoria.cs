@@ -14,6 +14,5 @@ namespace Brumam.Entidades
 
         [StringLength(150)]
         public string? Descripcion { get; set; }
-
     }
 }

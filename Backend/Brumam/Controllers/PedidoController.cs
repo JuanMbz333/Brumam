@@ -1,7 +1,5 @@
 ﻿using Brumam.Entidades;
-using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -20,37 +18,58 @@ namespace Brumam.Controllers
         [HttpGet]
         public async Task<IActionResult> ListarPedido()
         {
-            var response = await _pedidoRepository.GetPedido();
-            return Ok(response);
+            try
+            {
+                var data = await _pedidoRepository.GetPedido();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerPedido(int id)
         {
-            var response = await _pedidoRepository.GetPedidoById(id);
-            return Ok(response);
+            try
+            {
+                var data = await _pedidoRepository.GetPedidoById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
+
         [HttpPost]
         public async Task<IActionResult> CrearPedido([FromBody] Pedido pedido)
         {
-            var response = await _pedidoRepository.PostPedido(pedido);
-            return Ok(response);
+            try
+            {
+                var data = await _pedidoRepository.PostPedido(pedido);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarPedido([FromBody] Pedido pedido)
+        public async Task<IActionResult> ActualizarPedido(
+            [FromBody] Pedido pedido)
         {
-            var response = await _pedidoRepository.PutPedido(pedido);
-            return Ok(response);
-        }
-        [HttpDelete]
-
-        public async Task<IActionResult> EliminarPedido(int id)
-        {
-            var response = await _pedidoRepository.DeletePedido(id);
-            return Ok(response);
-
+            try
+            {
+                var data = await _pedidoRepository.PutPedido(pedido);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
     }
 }

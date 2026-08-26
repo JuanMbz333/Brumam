@@ -23,8 +23,7 @@ namespace Brumam.Repositories
         // Llamar por Id
         public async Task<Color> GetColorById(int id)
         {
-            return await _context.Color
-                .FirstOrDefaultAsync(c => c.IdColor == id);
+            return await _context.Color.FirstOrDefaultAsync(c => c.IdColor == id);
         }
 
         // Crear

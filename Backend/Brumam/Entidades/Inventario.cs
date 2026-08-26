@@ -22,10 +22,6 @@ namespace Brumam.Entidades
         public int StockMaximo { get; set; }
 
         [Required]
-        public DateTime FechaActualizacion { get; set; }
-
-        public int IdProductoTalla { get; set; }
-
-       
+        public DateTime FechaActualizacion { get; set; } = DateTime.Now;
     }
 }

@@ -1,5 +1,4 @@
 ﻿using Bruman.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Brumam.Entidades;
 
@@ -17,41 +16,73 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarTalla()
         {
-            var reponse = await _tallaRepository.GetTalla();
-            return Ok(reponse);
+            try
+            {
+                var data = await _tallaRepository.GetTalla();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerTalla(int id)
         {
-            var reponse = await _tallaRepository.GetTallaById(id);
-            return Ok(reponse);
+            try
+            {
+                var data = await _tallaRepository.GetTallaById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
         public async Task<IActionResult> CrearTalla([FromBody] Talla talla)
         {
-            var reponse = await _tallaRepository.PostTalla(talla);
-            return Ok(reponse);
+            try
+            {
+                var data = await _tallaRepository.PostTalla(talla);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
         public async Task<IActionResult> ActualizarTalla([FromBody] Talla talla)
         {
-            var reponse = await _tallaRepository.PutTalla(talla);
-            return Ok(reponse);
+            try
+            {
+                var data = await _tallaRepository.PutTalla(talla);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
+
         [HttpDelete]
         public async Task<IActionResult> EliminarTalla(int id)
         {
-            var response = await _tallaRepository.DeleteTalla(id);
-            return Ok(response);
-
+            try
+            {
+                var data = await _tallaRepository.DeleteTalla(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
 }
-

@@ -1,7 +1,6 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -12,7 +11,8 @@ namespace Brumam.Controllers
     {
         private readonly INotificacionRepository _notificacionRepository;
 
-        public NotificacionController(INotificacionRepository notificacionRepository)
+        public NotificacionController(
+            INotificacionRepository notificacionRepository)
         {
             _notificacionRepository = notificacionRepository;
         }
@@ -20,43 +20,81 @@ namespace Brumam.Controllers
         [HttpGet]
         public async Task<IActionResult> ListarNotificacion()
         {
-            var response = await _notificacionRepository.GetNotificacion();
-            return Ok(response);
+            try
+            {
+                var data = await _notificacionRepository.GetNotificacion();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> ObtenerNotificacion(int id)
         {
-            var response = await _notificacionRepository.GetNotificacionById(id);
-            return Ok(response);
+            try
+            {
+                var data = await _notificacionRepository
+                    .GetNotificacionById(id);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-        public async Task<IActionResult> CrearNotificacion([FromBody] Notificacion notificacion)
+        public async Task<IActionResult> CrearNotificacion(
+            [FromBody] Notificacion notificacion)
         {
-            var response = await _notificacionRepository.PostNotificacion(notificacion);
-            return Ok(response);
+            try
+            {
+                var data = await _notificacionRepository
+                    .PostNotificacion(notificacion);
+
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarNotificacion([FromBody] Notificacion notificacion)
+        public async Task<IActionResult> ActualizarNotificacion(
+            [FromBody] Notificacion notificacion)
         {
-            var response = await _notificacionRepository.PutNotificacion(notificacion);
-            return Ok(response);
-        }
-        [HttpDelete]
+            try
+            {
+                var data = await _notificacionRepository
+                    .PutNotificacion(notificacion);
 
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpDelete]
         public async Task<IActionResult> EliminarNotificacion(int id)
         {
-            var response = await _notificacionRepository.DeleteNotificacion(id);
-            return Ok(response);
+            try
+            {
+                var data = await _notificacionRepository
+                    .DeleteNotificacion(id);
 
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
-
-
-
-
-
-
     }
 }

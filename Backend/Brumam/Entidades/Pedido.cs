@@ -27,10 +27,7 @@ namespace Brumam.Entidades
 
         [StringLength(300)]
         public string? Observaciones { get; set; }
-
-        // Llave foránea hacia Usuario
-        public int IdUsuario { get; set; }
-
        
     }
 }
+

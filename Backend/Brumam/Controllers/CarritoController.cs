@@ -1,58 +1,90 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class CarritoController : ControllerBase
     {
-        private readonly ICarritoRepository _CarritoRepository;
+        private readonly ICarritoRepository _carritoRepository;
 
         public CarritoController(ICarritoRepository carritoRepository)
         {
-            _CarritoRepository = carritoRepository;
+            _carritoRepository = carritoRepository;
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarCarrito()
         {
-            var response = await _CarritoRepository.GetCarrito();
-            return Ok(response);
+            try
+            {
+                var data = await _carritoRepository.GetCarrito();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerCarrito(int id)
         {
-            var responde = await _CarritoRepository.GetCarritoById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _carritoRepository.GetCarritoById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
         public async Task<IActionResult> CrearCarrito([FromBody] Carrito carrito)
         {
-            var response = await _CarritoRepository.PostCarrito(carrito);
-            return Ok(response);
-
-
+            try
+            {
+                var data = await _carritoRepository.PostCarrito(carrito);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
         public async Task<IActionResult> ActualizarCarrito([FromBody] Carrito carrito)
         {
-            var response = await _CarritoRepository.PutCarrito(carrito);
-            return Ok(response);
+            try
+            {
+                var data = await _carritoRepository.PutCarrito(carrito);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
-        [HttpDelete]
-        public async Task<IActionResult> EliminarCarritoProductoTalla(int id)
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> EliminarCarrito(int id)
         {
-            var response = await _CarritoRepository.DeleteCarrito(id);
-            return Ok(response);
+            try
+            {
+                var data = await _carritoRepository.DeleteCarrito(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
     }
 }

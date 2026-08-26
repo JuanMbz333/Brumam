@@ -1,6 +1,4 @@
-﻿using Bruman.Repositories;
-using Bruman.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
+﻿using Bruman.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Brumam.Entidades;
 
@@ -18,44 +16,78 @@ namespace Brumam.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> ListarUsuario()
         {
-            var response = await _usuarioRepository.GetUsuario();
-            return Ok(response);
+            try
+            {
+                var data = await _usuarioRepository.GetUsuario();
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> ObtenerUsuario(int id)
         {
-            var responde = await _usuarioRepository.GetUsuarioById(id);
-            return Ok(responde);
+            try
+            {
+                var data = await _usuarioRepository.GetUsuarioById(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(404, ex.Message);
+            }
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> CrearUsuario([FromBody] Usuario usuario)
+        public async Task<IActionResult> CrearUsuario(
+            [FromBody] Usuario usuario)
         {
-            var response = await _usuarioRepository.PostUsuario(usuario);
-            return Ok(response);
-
-
+            try
+            {
+                var data = await _usuarioRepository.PostUsuario(usuario);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarUsuario([FromBody] Usuario usuario)
+        public async Task<IActionResult> ActualizarUsuario(
+            [FromBody] Usuario usuario)
         {
-            var response = await _usuarioRepository.PutUsuario(usuario);
-            return Ok(response);
-        }
-            [HttpDelete]
-                public async Task<IActionResult> EliminarUsuario(int id)
+            try
             {
-                var response = await _usuarioRepository.DeleteUsuario(id);
-                return Ok(response); }
+                var data = await _usuarioRepository.PutUsuario(usuario);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> EliminarUsuario(int id)
+        {
+            try
+            {
+                var data = await _usuarioRepository.DeleteUsuario(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(409, ex.Message);
+            }
         }
     }
+}
 
-    
-    
+
+

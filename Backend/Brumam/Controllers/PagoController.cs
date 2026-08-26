@@ -1,6 +1,5 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers
@@ -9,36 +8,53 @@ namespace Brumam.Controllers
     [ApiController]
     public class PagoController : ControllerBase
     {
-       
-            private readonly IPagoRepository _pagoRepository;
+        private readonly IPagoRepository _pagoRepository;
 
-            public PagoController(IPagoRepository pagoRepository)
+        public PagoController(IPagoRepository pagoRepository)
+        {
+            _pagoRepository = pagoRepository;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ListarPago()
+        {
+            try
             {
-                _pagoRepository = pagoRepository;
+                var data = await _pagoRepository.GetPago();
+                return Ok(data);
             }
-
-            [HttpGet]
-            public async Task<IActionResult> ListarPago()
+            catch (Exception ex)
             {
-                var response = await _pagoRepository.GetPago();
-                return Ok(response);
+                return StatusCode(500, ex.Message);
             }
+        }
 
-            [HttpGet("{id}")]
-
-            public async Task<IActionResult> ObtenerPago(int id)
+        [HttpGet("{id}")]
+        public async Task<IActionResult> ObtenerPago(int id)
+        {
+            try
             {
-                var response = await _pagoRepository.GetPagoById(id);
-                return Ok(response);
+                var data = await _pagoRepository.GetPagoById(id);
+                return Ok(data);
             }
-            [HttpPost]
-            public async Task<IActionResult> CrearPago([FromBody] Pago pago)
+            catch (Exception ex)
             {
-                var response = await _pagoRepository.PostPago(pago);
-                return Ok(response);
+                return StatusCode(404, ex.Message);
             }
+        }
 
-           
-            
+        [HttpPost]
+        public async Task<IActionResult> CrearPago([FromBody] Pago pago)
+        {
+            try
+            {
+                var data = await _pagoRepository.PostPago(pago);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.Message);
+            }
         }
     }
+}

@@ -6,16 +6,10 @@ namespace Brumam.Entidades
 {
     public class ListaDeseos
     {
+
         [Key]
         public int IdListaDeseos { get; set; }
 
-        [Required]
-        public DateTime FechaCreacion { get; set; }
-
-        public int IdUsuario { get; set; }
-
-     
-
-
+        public DateTime FechaCreacion { get; set; } = DateTime.Now;
     }
 }
