@@ -1,4 +1,4 @@
-﻿using Bruman.Repositories.Interfaces;
+﻿using Brumam.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Brumam.Entidades;
 
@@ -53,10 +53,11 @@ namespace Brumam.Controllers
                 return Ok(data);
             }
             catch (Exception ex)
-            {
-                return StatusCode(400, ex.Message);
+            {      
+              return BadRequest(ex.InnerException?.Message ?? ex.Message);
             }
         }
+        
 
         [HttpPut]
         public async Task<IActionResult> ActualizarUsuario(

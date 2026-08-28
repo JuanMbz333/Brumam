@@ -1,45 +1,49 @@
-
+using Bruman.Data;
+using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
-using Bruman.Repositories;
-using Bruman.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddDbContext<DatabaseService>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    ));
+
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
-builder.Services.AddScoped<ITallaRepository, ITallaRepository>();
-builder.Services.AddScoped<IRolRepository, IRolRepository>();
-builder.Services.AddScoped<IProveedorRepository, IProveedorRepository>();
-builder.Services.AddScoped<IProductoRepository, IProductoRepository>();
-builder.Services.AddScoped<IPedidoRepository, IPedidoRepository>();
-builder.Services.AddScoped<IPagoRepository, IPagoRepository>();
-builder.Services.AddScoped<INotificacionRepository, INotificacionRepository>();
-builder.Services.AddScoped<IMovimientoInventarioRepository, IMovimientoInventarioRepository>();
-builder.Services.AddScoped<IModelo3DRepository, IModelo3DRepository>();
-builder.Services.AddScoped<IMedidasCorporalesRepository, IMedidasCorporalesRepository>();
-builder.Services.AddScoped<IListaDeseosRepository, IListaDeseosRepository>();
-builder.Services.AddScoped<IListaDeseosProductoRepository, IListaDeseosProductoRepository>();
-builder.Services.AddScoped<IInventarioRepository, IInventarioRepository>();
-builder.Services.AddScoped<IImagenProductoRepository, IImagenProductoRepository>();
-builder.Services.AddScoped<IEnvioRepository, IEnvioRepository>();
-builder.Services.AddScoped<IDireccionRepository, IDireccionRepository>();
-builder.Services.AddScoped<IDevolucionRepository, IDevolucionRepository>();
-builder.Services.AddScoped<IDetalleProductoRepository, IDetalleProductoRepository>();
-builder.Services.AddScoped<IDetallePedidoRepository, IDetallePedidoRepository>();
-builder.Services.AddScoped<IDetalleCarritoRepository, IDetalleCarritoRepository>();
-builder.Services.AddScoped<IColorRepository, IColorRepository>();
-builder.Services.AddScoped<ICategoriaRepository, ICategoriaRepository>();
-builder.Services.AddScoped<ICarritoRepository, ICarritoRepository>();
-builder.Services.AddScoped<IAjuste3DRepository, IAjuste3DRepository>();
+builder.Services.AddScoped<ITallaRepository, TallaRepository>();
+builder.Services.AddScoped<IRolRepository, RolRepository>();
+builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
+builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
+builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
+builder.Services.AddScoped<IPagoRepository, PagoRepository>();
+builder.Services.AddScoped<INotificacionRepository, NotificacionRepository>();
+builder.Services.AddScoped<IMovimientoInventarioRepository, MovimientoInventarioRepository>();
+builder.Services.AddScoped<IModelo3DRepository, Modelo3DRepository>();
+builder.Services.AddScoped<IMedidasCorporalesRepository, MedidasCorporalesRepository>();
+builder.Services.AddScoped<IListaDeseosRepository, ListaDeseosRepository>();
+builder.Services.AddScoped<IListaDeseosProductoRepository, ListaDeseosProductoRepository>();
+builder.Services.AddScoped<ILoginRepository, LoginRepository>();
+builder.Services.AddScoped<IInventarioRepository, InventarioRepository>();
+builder.Services.AddScoped<IImagenProductoRepository, ImagenProductoRepository>();
+builder.Services.AddScoped<IEnvioRepository, EnvioRepository>();
+builder.Services.AddScoped<IDireccionRepository, DireccionRepository>();
+builder.Services.AddScoped<IDevolucionRepository, DevolucionRepository>();
+builder.Services.AddScoped<IDetalleProductoRepository, DetalleProductoRepository>();
+builder.Services.AddScoped<IDetallePedidoRepository, DetallePedidoRepository>();
+builder.Services.AddScoped<IDetalleCarritoRepository, DetalleCarritoRepository>();
+builder.Services.AddScoped<IColorRepository, ColorRepository>();
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<ICarritoRepository, CarritoRepository>();
+builder.Services.AddScoped<IAjuste3DRepository, Ajuste3DRepository>();
+
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>

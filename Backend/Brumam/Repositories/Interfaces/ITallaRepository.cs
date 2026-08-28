@@ -1,9 +1,9 @@
 ﻿using Brumam.Entidades;
 using Bruman.Data;
-using Bruman.Repositories.Interfaces;
+using Brumam.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Bruman.Repositories.Interfaces
+namespace Brumam.Repositories.Interfaces
 {
     public interface ITallaRepository
     {

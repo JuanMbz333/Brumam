@@ -1,6 +1,5 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Bruman.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Brumam.Controllers

@@ -1,4 +1,4 @@
-﻿using Bruman.Repositories.Interfaces;
+﻿using Brumam.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Brumam.Entidades;
 

@@ -39,6 +39,9 @@ namespace Brumam.Entidades
 
         public bool Estado { get; set; } = true;
 
+        [Required]
+        public int IdRol { get; set; }
+
 
     }
 }

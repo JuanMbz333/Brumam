@@ -18,7 +18,7 @@ namespace Bruman.Data
 
         public DbSet<Color> Color { get; set; }
 
-        public DbSet<DetalleCarrito> DetalleCarritos { get; set; }
+        public DbSet<DetalleCarrito> DetalleCarrito { get; set; }
 
         public DbSet<DetallePedido> DetallePedido { get; set; }
 
@@ -36,6 +36,8 @@ namespace Bruman.Data
         public DbSet<ListaDeseos> ListaDeseos { get; set; }
 
         public DbSet<ListaDeseosProducto> ListaDeseosProducto { get; set; }
+
+        public DbSet<Login> Login { get; set; }
 
         public DbSet<MedidasCorporales> MedidasCorporales { get; set; }
 
@@ -70,23 +72,24 @@ namespace Bruman.Data
         {
             // Tabla Rol
 
+
             modelBuilder.Entity<Rol>().ToTable("Rol");
             modelBuilder.Entity<Rol>().HasKey(u => u.IdRol);
-            modelBuilder.Entity<Rol>().Property(u => u.IdRol).HasColumnName("Id").ValueGeneratedOnAdd();
+            modelBuilder.Entity<Rol>().Property(u => u.IdRol).HasColumnName("IdRol").ValueGeneratedOnAdd();
             modelBuilder.Entity<Rol>().Property(u => u.NombreRol).HasColumnName("NombreRol");
             modelBuilder.Entity<Rol>().Property(u => u.DescripcionRol).HasColumnName("DescripcionRol");
-
+            modelBuilder.Entity<Rol>().Property(u => u.Estado).HasColumnName("Estado");
             // Tabla Usuario
 
             modelBuilder.Entity<Usuario>().ToTable("Usuario");
             modelBuilder.Entity<Usuario>().HasKey(u => u.IdUsuario);
-            modelBuilder.Entity<Usuario>().Property(u => u.IdUsuario).HasColumnName("Id").ValueGeneratedOnAdd();
-            modelBuilder.Entity<Usuario>().Property(u => u.Nombre).HasColumnName("NombreUsuario");
-            modelBuilder.Entity<Usuario>().Property(u => u.Apellido).HasColumnName("ApellidoUsuario");
-            modelBuilder.Entity<Usuario>().Property(u => u.Documento).HasColumnName("DocumentoUsuario");
-            modelBuilder.Entity<Usuario>().Property(u => u.Correo).HasColumnName("CorreoUsuario");
-            modelBuilder.Entity<Usuario>().Property(u => u.Contraseña).HasColumnName("ContraseñaUsuario");
-            modelBuilder.Entity<Usuario>().Property(u => u.Telefono).HasColumnName("TelefonoUsuario");
+            modelBuilder.Entity<Usuario>().Property(u => u.IdUsuario).HasColumnName("IdUsuario").ValueGeneratedOnAdd();
+            modelBuilder.Entity<Usuario>().Property(u => u.Nombre).HasColumnName("Nombre");
+            modelBuilder.Entity<Usuario>().Property(u => u.Apellido).HasColumnName("Apellido");
+            modelBuilder.Entity<Usuario>().Property(u => u.Documento).HasColumnName("Documento");
+            modelBuilder.Entity<Usuario>().Property(u => u.Correo).HasColumnName("Correo");
+            modelBuilder.Entity<Usuario>().Property(u => u.Contraseña).HasColumnName("Contraseña");
+            modelBuilder.Entity<Usuario>().Property(u => u.Telefono).HasColumnName("Telefono");
             modelBuilder.Entity<Usuario>().Property(u => u.FechaRegistro).HasColumnName("FechaRegistro");
             modelBuilder.Entity<Usuario>().Property(u => u.Estado).HasColumnName("Estado");
 
@@ -222,7 +225,15 @@ namespace Bruman.Data
             modelBuilder.Entity<ListaDeseosProducto>().Property(u => u.IdListaDeseosProducto).HasColumnName("Id").ValueGeneratedOnAdd();
             modelBuilder.Entity<ListaDeseosProducto>().Property(u => u.FechaAgregado).HasColumnName("FechaAgregado");
             modelBuilder.Entity<ListaDeseosProducto>().Property(u => u.IdListaDeseos).HasColumnName("IdListaDeseos");
-            
+
+            // Tabla Login
+
+            modelBuilder.Entity<Login>().ToTable("Login");
+            modelBuilder.Entity<Login>().HasKey(u => u.IdLogin);
+            modelBuilder.Entity<Login>().Property(u => u.IdLogin).HasColumnName("IdLogin").ValueGeneratedOnAdd();
+            modelBuilder.Entity<Login>().Property(u => u.Correo).HasColumnName("Correo");
+            modelBuilder.Entity<Login>().Property(u => u.Contraseña).HasColumnName("Contraseña");
+
 
             // Tabla ImagenProducto
 
@@ -231,7 +242,6 @@ namespace Bruman.Data
             modelBuilder.Entity<ImagenProducto>().Property(u => u.IdImagenProducto).HasColumnName("Id").ValueGeneratedOnAdd();
             modelBuilder.Entity<ImagenProducto>().Property(u => u.UrlImagen).HasColumnName("UrlImagen");
             modelBuilder.Entity<ImagenProducto>().Property(u => u.Descripcion).HasColumnName("Descripcion");
-            modelBuilder.Entity<ImagenProducto>().Property(u => u.EsPrincipal).HasColumnName("EsPrincipal");
 
             // Tabla Color
 
@@ -299,12 +309,11 @@ namespace Bruman.Data
             modelBuilder.Entity<Direccion>().Property(u => u.Barrio).HasColumnName("Barrio");
             modelBuilder.Entity<Direccion>().Property(u => u.DireccionCompleta).HasColumnName("DireccionCompleta");
             modelBuilder.Entity<Direccion>().Property(u => u.Complemento).HasColumnName("Complemento");
-            modelBuilder.Entity<Direccion>().Property(u => u.CodigoPostal).HasColumnName("DireccionCompleta");
+            modelBuilder.Entity<Direccion>().Property(u => u.CodigoPostal).HasColumnName("CodigoPostal");
             modelBuilder.Entity<Direccion>().Property(u => u.TipoDireccion).HasColumnName("TipoDireccion");
-
             // Tabla DetalleProducto
 
-            modelBuilder.Entity<DetalleProducto>().ToTable("DetallePedido");
+            modelBuilder.Entity<DetalleProducto>().ToTable("DetalleProducto");
             modelBuilder.Entity<DetalleProducto>().HasKey(u => u.IdDetalleProducto);
             modelBuilder.Entity<DetalleProducto>().Property(u => u.IdDetalleProducto).HasColumnName("Id").ValueGeneratedOnAdd();
       

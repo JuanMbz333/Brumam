@@ -1,9 +1,9 @@
 ﻿using Brumam.Entidades;
 using Bruman.Data;
-using Bruman.Repositories.Interfaces;
+using Brumam.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Bruman.Repositories
+namespace Brumam.Repositories
 {
     public class UsuarioRepository : IUsuarioRepository
     {
@@ -14,26 +14,41 @@ namespace Bruman.Repositories
             _context = context;
         }
 
-        // Llamar Toda la tabla 
         public async Task<List<Usuario>> GetUsuario()
         {
             return await _context.Usuario.ToListAsync();
         }
 
-
         // Llamar Por Id
-        public async Task<Usuario> GetUsuarioById(int id)
+        public async Task<Usuario?> GetUsuarioById(int id)
         {
-            return await _context.Usuario.FirstOrDefaultAsync(u => u.IdUsuario == id);
+            return await _context.Usuario
+                .FirstOrDefaultAsync(u => u.IdUsuario == id);
         }
 
-        public async Task<Usuario> PostUsuario(Usuario usuario)
+        // Crear Usuario
+        public async Task<bool> PostUsuario(Usuario usuario)
         {
-            _context.Usuario.Add(usuario);
+            var correoExiste = await _context.Usuario
+                .AnyAsync(u => u.Correo == usuario.Correo);
 
+            if (correoExiste)
+            {
+                throw new Exception("El correo ya está registrado.");
+            }
+
+            var documentoExiste = await _context.Usuario
+                .AnyAsync(u => u.Documento == usuario.Documento);
+
+            if (documentoExiste)
+            {
+                throw new Exception("El documento ya está registrado.");
+            }
+
+            await _context.Usuario.AddAsync(usuario);
             await _context.SaveChangesAsync();
 
-            return usuario;
+            return true;
         }
 
         // Actualizar Usuario
