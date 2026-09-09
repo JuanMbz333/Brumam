@@ -54,7 +54,7 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(400, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
 

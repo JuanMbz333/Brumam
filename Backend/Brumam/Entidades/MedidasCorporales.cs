@@ -36,5 +36,7 @@ namespace Brumam.Entidades
 
         [Required]
         public DateTime FechaRegistro { get; set; } = DateTime.Now;
+
+        public int IdUsuario { get; set; }
     }
 }

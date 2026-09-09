@@ -1,5 +1,5 @@
 ﻿using Brumam.Entidades;
-using Bruman.Data;
+using Brumam.Data;
 using Brumam.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 

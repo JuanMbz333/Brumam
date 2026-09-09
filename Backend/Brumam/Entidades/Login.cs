@@ -1,12 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
+
 namespace Brumam.Entidades
 {
     public class Login
     {
-        [Key]
-        public int IdLogin { get; set; }
-
         [Required]
         [EmailAddress]
         [StringLength(100)]
@@ -17,3 +15,4 @@ namespace Brumam.Entidades
         public string Contraseña { get; set; } = string.Empty;
     }
 }
+   

@@ -7,6 +7,9 @@ namespace Brumam.Entidades
         [Key]
         public int IdDireccion { get; set; }
 
+        [Key]
+        public int IdUsuario { get; set; }
+
         [Required]
         [StringLength(50)]
         public string Departamento { get; set; } = string.Empty;

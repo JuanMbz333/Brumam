@@ -78,7 +78,7 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
 
@@ -103,7 +103,7 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, ex.Message);
+                return StatusCode(500, ex.GetBaseException().Message);
             }
         }
 

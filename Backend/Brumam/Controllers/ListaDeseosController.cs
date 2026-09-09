@@ -60,12 +60,12 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(400, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
 
-        [HttpPut]
-        public async Task<IActionResult> ActualizarListaDeseos(
+            [HttpPut]
+            public async Task<IActionResult> ActualizarListaDeseos(
             [FromBody] ListaDeseos listaDeseos)
         {
             try

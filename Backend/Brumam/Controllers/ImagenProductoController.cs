@@ -1,4 +1,5 @@
 ﻿using Brumam.Entidades;
+using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -48,7 +49,7 @@ namespace Brumam.Controllers
 
         [HttpPost]
         public async Task<IActionResult> CrearImagenProducto(
-            [FromBody] ImagenProducto imagenProducto)
+     [FromBody] ImagenProducto imagenProducto)
         {
             try
             {
@@ -59,10 +60,9 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(400, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
-
         [HttpPut]
         public async Task<IActionResult> ActualizarImagenProducto(
             [FromBody] ImagenProducto imagenProducto)

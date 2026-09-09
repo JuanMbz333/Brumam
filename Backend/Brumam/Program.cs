@@ -1,4 +1,4 @@
-using Bruman.Data;
+using Brumam.Data;
 using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -6,11 +6,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
 
 builder.Services.AddDbContext<DatabaseService>(options =>
     options.UseSqlServer(
@@ -30,7 +33,6 @@ builder.Services.AddScoped<IModelo3DRepository, Modelo3DRepository>();
 builder.Services.AddScoped<IMedidasCorporalesRepository, MedidasCorporalesRepository>();
 builder.Services.AddScoped<IListaDeseosRepository, ListaDeseosRepository>();
 builder.Services.AddScoped<IListaDeseosProductoRepository, ListaDeseosProductoRepository>();
-builder.Services.AddScoped<ILoginRepository, LoginRepository>();
 builder.Services.AddScoped<IInventarioRepository, InventarioRepository>();
 builder.Services.AddScoped<IImagenProductoRepository, ImagenProductoRepository>();
 builder.Services.AddScoped<IEnvioRepository, EnvioRepository>();
@@ -74,6 +76,9 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
+    app.UseAuthentication();
+    app.UseAuthorization();
 }
 
 app.UseHttpsRedirection();

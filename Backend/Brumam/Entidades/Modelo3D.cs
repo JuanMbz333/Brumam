@@ -6,22 +6,13 @@ namespace Brumam.Entidades
 {
     public class Modelo3D
     {
-        [Key]
         public int IdModelo3D { get; set; }
 
-        [Required]
-        [StringLength(100)]
         public string NombreModelo { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(300)]
         public string RutaArchivo { get; set; } = string.Empty;
 
-        [StringLength(20)]
-        public string? Version { get; set; }
+        public string Version { get; set; } = string.Empty;
 
-       
-
-        
     }
 }

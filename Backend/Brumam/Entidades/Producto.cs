@@ -8,6 +8,8 @@ namespace Brumam.Entidades
         [Key]
         public int IdProducto { get; set; }
 
+        public int IdCategoria { get; set; }
+
         [Required]
         [StringLength(100)]
         public string NombreProducto { get; set; } = string.Empty;

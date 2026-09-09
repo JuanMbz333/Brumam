@@ -11,5 +11,8 @@ namespace Brumam.Entidades
         public int IdListaDeseos { get; set; }
 
         public DateTime FechaCreacion { get; set; } = DateTime.Now;
+
+        public int IdUsuario { get; set; }
+
     }
 }

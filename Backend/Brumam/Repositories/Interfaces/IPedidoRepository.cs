@@ -8,6 +8,8 @@ namespace Brumam.Repositories.Interfaces
         Task<Pedido> GetPedidoById(int id);
         Task<Pedido> PostPedido(Pedido pedido);
         Task<Pedido> PutPedido(Pedido pedido);
-     
+        Task<Pedido?> DeletePedido(int id);
+
+
     }
 }

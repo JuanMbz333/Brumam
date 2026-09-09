@@ -10,8 +10,7 @@ namespace Brumam.Controllers
     {
         private readonly IDireccionRepository _direccionRepository;
 
-        public DireccionController(
-            IDireccionRepository direccionRepository)
+        public DireccionController(IDireccionRepository direccionRepository)
         {
             _direccionRepository = direccionRepository;
         }
@@ -55,7 +54,7 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(400, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
 
@@ -80,11 +79,17 @@ namespace Brumam.Controllers
             try
             {
                 var data = await _direccionRepository.DeleteDireccion(id);
-                return Ok(data);
+
+                if (data == false)
+                {
+                    return NotFound("Dirección no encontrada.");
+                }
+
+                return Ok("Dirección eliminada correctamente.");
             }
             catch (Exception ex)
             {
-                return StatusCode(409, ex.Message);
+                return StatusCode(409, ex.GetBaseException().Message);
             }
         }
     }

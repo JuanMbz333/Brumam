@@ -1,6 +1,6 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Bruman.Data;
+using Brumam.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace Brumam.Repositories

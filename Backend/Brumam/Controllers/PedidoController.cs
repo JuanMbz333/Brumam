@@ -54,12 +54,13 @@ namespace Brumam.Controllers
             catch (Exception ex)
             {
                 return StatusCode(400, ex.Message);
+
             }
         }
 
         [HttpPut]
         public async Task<IActionResult> ActualizarPedido(
-            [FromBody] Pedido pedido)
+        [FromBody] Pedido pedido)
         {
             try
             {
@@ -71,5 +72,30 @@ namespace Brumam.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+
+
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> EliminarPedido(int id)
+        {
+            try
+            {
+                var data = await _pedidoRepository.DeletePedido(id);
+
+                if (data == null)
+                {
+                    return NotFound("Pedido no encontrado.");
+                }
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.InnerException?.Message ?? ex.Message);
+            }
+        }
     }
 }
+        
+    
+ 

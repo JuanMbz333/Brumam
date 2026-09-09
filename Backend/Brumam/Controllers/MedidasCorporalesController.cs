@@ -47,7 +47,6 @@ namespace Brumam.Controllers
                 return StatusCode(404, ex.Message);
             }
         }
-
         [HttpPost]
         public async Task<IActionResult> CrearMedidasCorporales(
             [FromBody] MedidasCorporales medidasCorporales)
@@ -61,7 +60,7 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(400, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
 

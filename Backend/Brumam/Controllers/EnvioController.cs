@@ -1,4 +1,5 @@
 ﻿using Brumam.Entidades;
+using Brumam.Repositories;
 using Brumam.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -53,7 +54,7 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(400, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
 
@@ -72,18 +73,24 @@ namespace Brumam.Controllers
             }
         }
 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> EliminarEnvio(int id)
         {
             try
             {
                 var data = await _EnvioRepository.DeleteEnvio(id);
-                return Ok(data);
+
+                if (data == null)
+                {
+                    return NotFound("Envío no encontrado.");
+                }
+
+                return Ok("Envío eliminado correctamente.");
             }
             catch (Exception ex)
             {
-                return StatusCode(409, ex.Message);
+                return StatusCode(409, ex.GetBaseException().Message);
             }
         }
     }
-} 
+}

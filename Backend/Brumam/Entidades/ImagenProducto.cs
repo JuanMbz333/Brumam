@@ -9,6 +9,9 @@ namespace Brumam.Entidades
         [Key]
         public int IdImagenProducto { get; set; }
 
+        [Key]
+        public int IdProducto { get; set; }
+
         [Required]
         [StringLength(300)]
         public string UrlImagen { get; set; } = string.Empty;

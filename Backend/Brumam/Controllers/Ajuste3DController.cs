@@ -67,10 +67,11 @@ namespace Brumam.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(404, ex.Message);
+                return StatusCode(400, ex.GetBaseException().Message);
             }
-
         }
+
+        
 
         [HttpPut]
         public async Task<IActionResult> ActualizarAjuste3D([FromBody] Ajuste3D ajuste3D)

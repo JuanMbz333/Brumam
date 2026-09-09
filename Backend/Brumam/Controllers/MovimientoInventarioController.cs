@@ -1,6 +1,7 @@
-﻿using Brumam.Repositories.Interfaces;
+﻿using Brumam.Entidades;
+using Brumam.Repositories;
+using Brumam.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Brumam.Entidades;
 
 namespace Brumam.Controllers
 {
@@ -45,6 +46,28 @@ namespace Brumam.Controllers
             catch (Exception ex)
             {
                 return StatusCode(404, ex.Message);
+            }
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> ActualizarMovimientoInventario(
+     [FromBody] MovimientoInventario movimientoInventario)
+        {
+            try
+            {
+                var data = await _movimientoinventarioRepository
+                    .PutMovimientoInventario(movimientoInventario);
+
+                if (data == false)
+                {
+                    return NotFound("Movimiento de inventario no encontrado.");
+                }
+
+                return Ok("Movimiento de inventario actualizado correctamente.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, ex.GetBaseException().Message);
             }
         }
 

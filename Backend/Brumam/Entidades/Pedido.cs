@@ -9,6 +9,8 @@ namespace Brumam.Entidades
         [Key]
         public int IdPedido { get; set; }
 
+        public int IdUsuario { get; set; }
+
         [Required]
         [StringLength(20)]
         public string NumeroPedido { get; set; } = string.Empty;

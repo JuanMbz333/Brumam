@@ -1,6 +1,6 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Bruman.Data;
+using Brumam.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace Brumam.Repositories
@@ -37,7 +37,26 @@ namespace Brumam.Repositories
             return movimientoInventario;
         }
 
-        
-        
+        public async Task<bool> PutMovimientoInventario(
+    MovimientoInventario movimientoInventario)
+        {
+            var data = await _context.MovimientoInventario
+                .FindAsync(movimientoInventario.IdMovimientoInventario);
+
+            if (data == null)
+            {
+                return false;
+            }
+
+            _context.Entry(data).CurrentValues.SetValues(movimientoInventario);
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+
+
+
     }
 }

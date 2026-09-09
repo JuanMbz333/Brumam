@@ -13,8 +13,9 @@ namespace Brumam.Entidades
         public DateTime FechaAgregado { get; set; } = DateTime.Now;
 
         public int IdListaDeseos { get; set; }
+        public int IdProducto { get; set; }
 
-       
+
 
 
     }

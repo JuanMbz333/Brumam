@@ -10,6 +10,12 @@ namespace Brumam.Entidades
         public int IdEnvio { get; set; }
 
         [Required]
+        public int IdPedido { get; set; }
+
+        [Key]
+        public int IdDireccion { get; set; }
+
+        [Required]
         [StringLength(60)]
         public string EmpresaTransportadora { get; set; } = string.Empty;
 

@@ -1,7 +1,8 @@
 ﻿using Brumam.Entidades;
 using Brumam.Repositories.Interfaces;
-using Bruman.Data;
+using Brumam.Data;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace Brumam.Repositories
 {
@@ -47,5 +48,22 @@ namespace Brumam.Repositories
             return pedido;
         }
 
+        //Eliminar
+        public async Task<Pedido?> DeletePedido(int id)
+        {
+            var pedido = await _context.Pedido
+                .FirstOrDefaultAsync(x => x.IdPedido == id);
+
+            if (pedido == null)
+            {
+                return null;
+            }
+
+            _context.Pedido.Remove(pedido);
+
+            await _context.SaveChangesAsync();
+
+            return pedido;
+        }
     }
 }
